@@ -37,6 +37,8 @@ public class AdMobHelper {
     private static boolean isInitialized = false;
     private static boolean useTestAds = true;
     private static String testDeviceId = "";
+    private static volatile boolean rewardEarned = false;
+    private static volatile boolean rewardedClosed = false;
     
     // Test Ad Unit IDs from Google
     private static final String TEST_BANNER_AD_UNIT_ID = "ca-app-pub-3940256099942544/6300978111";
@@ -295,12 +297,14 @@ public class AdMobHelper {
                                     @Override
                                     public void onAdDismissedFullScreenContent() {
                                         Log.d(TAG, "Rewarded ad dismissed");
+                                        rewardedClosed = true;
                                         rewardedAd = null;
                                     }
                                     
                                     @Override
                                     public void onAdFailedToShowFullScreenContent(AdError adError) {
                                         Log.e(TAG, "Rewarded ad failed to show: " + adError.getMessage());
+                                        rewardedClosed = true;
                                         rewardedAd = null;
                                     }
                                     
@@ -345,9 +349,11 @@ public class AdMobHelper {
             public void run() {
                 try {
                     if (rewardedAd != null) {
+                        rewardEarned = false;
+                        rewardedClosed = false;
                         rewardedAd.show(activity, rewardItem -> {
                             Log.d(TAG, "User earned reward: " + rewardItem.getAmount() + " " + rewardItem.getType());
-                            // Here you could call back to Unreal to give the reward
+                            rewardEarned = true;
                         });
                         Log.d(TAG, "Showing rewarded ad");
                     } else {
@@ -359,5 +365,16 @@ public class AdMobHelper {
                 }
             }
         });
+    }
+    public static boolean consumeRewardEarned() {
+        boolean value = rewardEarned;
+        rewardEarned = false;
+        return value;
+    }
+
+    public static boolean consumeRewardedClosed() {
+        boolean value = rewardedClosed;
+        rewardedClosed = false;
+        return value;
     }
 }
