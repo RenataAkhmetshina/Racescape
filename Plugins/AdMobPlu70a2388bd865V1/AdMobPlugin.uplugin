@@ -1,0 +1,27 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "AdMob Integration",
+	"Description": "Complete Google AdMob integration for Unreal Engine 5 with support for Banner, Interstitial, and Rewarded ads",
+	"Category": "Advertising",
+	"CreatedBy": "YourName",
+	"CreatedByURL": "",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"EngineVersion": "5.8.0",
+	"CanContainContent": true,
+	"Installed": true,
+	"Modules": [
+		{
+			"Name": "AdMobPlugin",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"PlatformAllowList": [
+   			 	"Win64",
+    				"Android"
+			]
+		}
+	]
+}

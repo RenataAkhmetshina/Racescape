@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--AdMobPlugin additions-->
+<root xmlns:android="http://schemas.android.com/apk/res/android">
+	<!-- init section is always evaluated once per architecture -->
+	<init>
+		<log text="AdMobPlugin: Initializing Android configuration"/>
+	</init>
+	
+	<!-- optional files or directories to copy to Intermediate/Android/APK -->
+	<resourceCopies>
+		<log text="AdMobPlugin: Copying Java files"/>
+		<copyDir src="$S(PluginDir)/Private/Android/Java" dst="$S(BuildDir)/src/com/epicgames/unreal" />
+	</resourceCopies>
+	
+	<!-- optional additions to proguard -->
+	<proguardAdditions>
+		<insert>
+-keep class com.epicgames.unreal.AdMobHelper { *; }
+-keep class com.google.android.gms.ads.** { *; }
+		</insert>
+	</proguardAdditions>
+	
+	<!-- optional AAR imports additions -->
+	<AARImports>
+		<insertNewline/>
+		<insert>
+<!-- AdMob SDK -->
+repository $S(PluginDir)/..
+com.google.android.gms:play-services-ads:25.0.0
+		</insert>
+	</AARImports>
+	
+	<!-- optional additions to the GameActivity imports in GameActivity.java -->
+	<gameActivityImportAdditions>
+		<insert>
+import com.epicgames.unreal.AdMobHelper;
+		</insert>
+	</gameActivityImportAdditions>
+	
+	<!-- optional additions to the GameActivity class in GameActivity.java -->
+	<gameActivityClassAdditions>
+		<insert>
+// AdMobPlugin: Store activity reference
+public static Activity adMobActivity;
+		</insert>
+	</gameActivityClassAdditions>
+	
+	<!-- optional additions to GameActivity onCreate in GameActivity.java -->
+	<gameActivityOnCreateAdditions>
+		<insert>
+// AdMobPlugin: Initialize activity reference
+adMobActivity = this;
+		</insert>
+	</gameActivityOnCreateAdditions>
+	
+	<!-- optional additions to GameActivity onDestroy in GameActivity.java -->
+	<gameActivityOnDestroyAdditions>
+		<insert>
+// AdMobPlugin: Cleanup
+adMobActivity = null;
+		</insert>
+	</gameActivityOnDestroyAdditions>
+	
+	<!-- optional additions to AndroidManifest.xml -->
+	<androidManifestUpdates>
+		<addPermission android:name="android.permission.INTERNET"/>
+		<addPermission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+		
+		<!-- AdMob App ID - REPLACE WITH YOUR OWN APP ID -->
+		<addElements tag="application">
+			<meta-data
+				android:name="com.google.android.gms.ads.APPLICATION_ID"
+				android:value="ca-app-pub-3940256099942544~3347511713"/>
+		</addElements>
+	</androidManifestUpdates>
+	
+	<!-- optional additions to gradle.properties -->
+	<gradleProperties>
+		<insert>
+android.useAndroidX=true
+android.enableJetifier=true
+		</insert>
+	</gradleProperties>
+	
+	<!-- optional additions to build.gradle -->
+	<buildGradleAdditions>
+		<insert>
+allprojects {
+	repositories {
+		google()
+		mavenCentral()
+	}
+}
+
+dependencies {
+	implementation 'com.google.android.gms:play-services-ads:25.0.0'
+}
+		</insert>
+	</buildGradleAdditions>
+</root>
