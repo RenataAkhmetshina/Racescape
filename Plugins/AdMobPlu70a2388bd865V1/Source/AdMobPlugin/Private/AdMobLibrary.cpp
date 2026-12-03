@@ -15,6 +15,27 @@ static bool bDebugLogging = true;
 		UE_LOG(LogTemp, Log, TEXT("AdMob: " Format), ##__VA_ARGS__); \
 	}
 
+#if PLATFORM_ANDROID
+static bool CallJavaBoolMethod(const char* MethodName)
+{
+        bool bResult = false;
+        if (JNIEnv* Env = FAndroidApplication::GetJavaEnv())
+        {
+                jclass Class = FAndroidApplication::FindJavaClass("com/epicgames/unreal/AdMobHelper");
+                if (Class != nullptr)
+                {
+                        jmethodID Method = Env->GetStaticMethodID(Class, MethodName, "()Z");
+                        if (Method != nullptr)
+                        {
+                                bResult = (Env->CallStaticBooleanMethod(Class, Method) == JNI_TRUE);
+                        }
+                        Env->DeleteLocalRef(Class);
+                }
+        }
+        return bResult;
+}
+#endif
+
 void UAdMobLibrary::InitializeAdMob(const FString& AppId, bool bUseTestAds)
 {
 	ADMOB_LOG("InitializeAdMob called with AppId: %s, UseTestAds: %d", *AppId, bUseTestAds);
@@ -246,6 +267,24 @@ void UAdMobLibrary::ShowRewardedAd()
 			Env->DeleteLocalRef(Class);
 		}
 	}
+#endif
+}
+
+bool UAdMobLibrary::ConsumeRewardEarned()
+{
+#if PLATFORM_ANDROID
+        return CallJavaBoolMethod("consumeRewardEarned");
+#else
+        return false;
+#endif
+}
+
+bool UAdMobLibrary::ConsumeRewardedAdClosed()
+{
+#if PLATFORM_ANDROID
+        return CallJavaBoolMethod("consumeRewardedClosed");
+#else
+        return false;
 #endif
 }
 

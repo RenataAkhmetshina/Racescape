@@ -97,6 +97,18 @@ public:
 	 */
 	UFUNCTION(BlueprintCallable, Category = "AdMob|Rewarded")
 	static void ShowRewardedAd();
+
+	/**
+	* Returns true ONCE after the user has watched the rewarded ad and earned the reward.
+	*/
+	UFUNCTION(BlueprintCallable, Category = "AdMob|Rewarded")
+	static bool ConsumeRewardEarned();
+
+	/**
+	* Returns true ONCE after the rewarded ad was closed (or failed to show).
+	*/
+	UFUNCTION(BlueprintCallable, Category = "AdMob|Rewarded")
+	static bool ConsumeRewardedAdClosed();
 	
 	/**
 	 * Set Test Device ID for testing
