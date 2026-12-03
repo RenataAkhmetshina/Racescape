@@ -30,6 +30,9 @@ void USaveSubsystem::Sanitize()
     Data.BestScore = FMath::Max(0, Data.BestScore);
     Data.MusicVolume = FMath::Clamp(Data.MusicVolume, 0.f, 1.f);
     Data.SfxVolume = FMath::Clamp(Data.SfxVolume, 0.f, 1.f);
+    if (Data.Language != "en" && Data.Language != "ru" && Data.Language != "kk") {
+        Data.Language = TEXT("en");
+    }
 }
 
 void USaveSubsystem::Load()
@@ -77,5 +80,11 @@ void USaveSubsystem::SetVolumes(float Music, float Sfx)
 {
     Data.MusicVolume = Music;
     Data.SfxVolume = Sfx;
+    Save();
+}
+
+void USaveSubsystem::SetLanguage(const FString& Lang)
+{
+    Data.Language = Lang;
     Save();
 }
