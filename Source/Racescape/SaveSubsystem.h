@@ -13,6 +13,8 @@ struct FRaceSave
     UPROPERTY(BlueprintReadWrite) int32 BestScore = 0;
     UPROPERTY(BlueprintReadWrite) float MusicVolume = 1.f;
     UPROPERTY(BlueprintReadWrite) float SfxVolume = 1.f;
+
+    UPROPERTY(BlueprintReadWrite) FString Language = TEXT("en");
 };
 
 UCLASS()
@@ -32,6 +34,7 @@ public:
     UFUNCTION(BlueprintCallable) void ResetProgress();
     UFUNCTION(BlueprintCallable) void CompleteLevel(int32 LevelIndex, int32 Score);
     UFUNCTION(BlueprintCallable) void SetVolumes(float Music, float Sfx);
+    UFUNCTION(BlueprintCallable) void SetLanguage(const FString& Lang);
 
 private:
     FString SavePath() const;
